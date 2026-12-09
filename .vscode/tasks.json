@@ -664,6 +664,19 @@
 				"1"
 			],
 			"isBackground": false
+		},
+		{
+			"label": "Install Todo matching Geist typography",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npm.cmd",
+			"args": [
+				"--prefix",
+				"todo-app-mobile",
+				"install",
+				"@expo-google-fonts/geist",
+				"expo-font@~58.0.11"
+			],
+			"isBackground": false
 		}
 	]
 }

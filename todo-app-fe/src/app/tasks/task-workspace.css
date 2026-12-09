@@ -11,25 +11,17 @@
 .workspace-name { border-left: 1px solid var(--control); padding-left: 24px; }
 .account-email { min-width: 0; max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .today { margin-left: auto; }
-.workspace { padding-block: 48px 24px; }
-.title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 32px; padding: 20px 24px; background: var(--primary); color: var(--on-primary); }
-.title-row > div { min-width: 0; }
-.title-row h1 { font-size: 28px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
-.title-row > .primary { flex-shrink: 0; min-height: 44px; padding-inline: 20px; font-weight: 600; }
-.title-row > .primary:not(:disabled) { background: var(--on-primary); color: var(--primary); }
-.title-row > .primary:hover:not(:disabled) { background: var(--accent-soft); }
-.title-row > .primary:focus-visible { outline-color: var(--on-primary); }
-.title-row .subtitle { color: var(--on-primary); overflow-wrap: anywhere; }
+.workspace { padding-block: 20px 24px; }
 .subtitle { margin-top: 8px; color: var(--muted); }
-.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
-.tabs button { color: var(--muted); padding: 12px 0; border-radius: 0; border-bottom: 2px solid transparent; white-space: nowrap; min-height: 46px; font-weight: 400; }
-.tabs button:hover { background: transparent; color: var(--text); }
-.tabs button.active { border-bottom-color: var(--accent); color: var(--accent); font-weight: 500; }
-.toolbar { display: flex; gap: var(--gap); margin-block: 24px; align-items: center; }
+.tabs { display: flex; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.tabs button { color: var(--muted); padding: 8px 12px; white-space: nowrap; min-height: 40px; font-weight: 400; }
+.tabs button:hover { background: var(--raised); color: var(--text); }
+.tabs button.active { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.toolbar { display: flex; gap: var(--gap); margin-block: 16px; align-items: center; }
 .search { display: flex; position: relative; align-items: center; width: 320px; margin-right: auto; }
 .search app-icon { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
 .search input { width: 100%; padding-left: 40px; }
-.sort-group { display: flex; align-items: center; gap: 4px; }
+.sort-group { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .sort-group select { width: 150px; }
 .filters-button[aria-expanded='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .filter-count { font-size: 12px; color: var(--accent); }
@@ -42,7 +34,7 @@
 h2 { font-size: 16px; font-weight: 500; }
 .workspace-footer { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; margin-top: 20px; }
 @media (max-width: 800px) {
-  .workspace { padding-top: 32px; }
+  .workspace { padding-top: 20px; }
 }
 @media (max-width: 600px) {
   .topbar-inner, .workspace { width: calc(100% - 32px); }
@@ -53,18 +45,16 @@ h2 { font-size: 16px; font-weight: 500; }
   .topbar-inner > button { grid-row: 2; }
   .topbar-inner > button:last-child { grid-column: 3; }
   .today { display: none; }
-  .workspace { padding-top: 28px; }
-  .title-row { margin-bottom: 20px; padding: 16px; gap: 12px; }
-  .title-row h1 { font-size: 24px; }
-  .title-row > .primary { padding-inline: 12px; }
+  .workspace { padding-top: 16px; }
   .subtitle { font-size: 14px; }
-  .tabs { gap: 20px; overflow-x: auto; }
+  .tabs { gap: 4px; overflow-x: auto; }
   .tabs button { font-size: 14px; }
-  .toolbar { flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+  .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-block: 16px; }
+  .filters-button { justify-self: start; }
   .search { width: auto; flex: 1 1 180px; }
-  .sort-group { margin-left: auto; }
-  .refresh { order: 3; }
-  .sort-group select { width: 142px; }
+  .sort-group { grid-column: 1 / -1; grid-row: 2; margin-left: 0; }
+  .refresh { grid-column: 2; grid-row: 1; }
+  .sort-group select { flex: 1; width: auto; }
   button, button.icon-button, input, select { min-height: 44px; }
   .filter-panel { gap: 12px; }
   .filter-panel label { flex-basis: 140px; }

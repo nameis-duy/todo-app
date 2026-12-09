@@ -21,7 +21,10 @@ public static class AuthEndpoints
             var tokens = antiforgery.GetAndStoreTokens(context);
             context.Response.Cookies.Append("XSRF-TOKEN", tokens.RequestToken!, new CookieOptions
             {
-                HttpOnly = false, Secure = context.Request.IsHttps, SameSite = SameSiteMode.Lax, Path = "/"
+                HttpOnly = false,
+                Secure = context.Request.IsHttps,
+                SameSite = SameSiteMode.Lax,
+                Path = "/"
             });
             return TypedResults.NoContent();
         }).AllowAnonymous().WithSummary("Initialize the CSRF token cookie before signing in or sending mutations.");
@@ -59,12 +62,12 @@ public static class AuthEndpoints
             HttpContext context, GuestSession guests, CancellationToken cancellationToken) =>
         {
             if (!ValidCredentials(request)) return TypedResults.ValidationProblem(new Dictionary<string, string[]>
-                { ["Email"] = ["Enter a valid email (up to 254 characters) and a password (up to 128 characters)."] });
+            { ["Email"] = ["Enter a valid email (up to 254 characters) and a password (up to 128 characters)."] });
             var email = request.Email.Trim();
             var user = new IdentityUser<Guid> { Id = Guid.NewGuid(), UserName = email, Email = email };
             var result = await users.CreateAsync(user, request.Password);
             if (!result.Succeeded) return TypedResults.ValidationProblem(new Dictionary<string, string[]>
-                { ["Account"] = ["Registration failed. Use an available email and a password with at least 12 characters, uppercase, lowercase, a number, and a symbol."] });
+            { ["Account"] = ["Registration failed. Use an available email and a password with at least 12 characters, uppercase, lowercase, a number, and a symbol."] });
             await signIn.SignInAsync(user, isPersistent: false);
             return TypedResults.Created("/api/auth/me", await guests.AccountAsync(user, context, cancellationToken));
         }).AllowAnonymous().RequireRateLimiting("sign-in").WithSummary("Register a local account and start a cookie session.");
